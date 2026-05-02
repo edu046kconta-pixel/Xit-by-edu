@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Edu Xiter - Painel Visual</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Orbitron', sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #0f2027, #090a0f 70%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .background-glow {
+      position: absolute;
+      width: 600px;
+      height: 600px;
+      background: rgba(0,255,200,0.08);
+      filter: blur(120px);
+      border-radius: 50%;
+      animation: pulse 4s infinite alternate;
+    }
+
+    @keyframes pulse {
+      from { transform: scale(1); }
+      to { transform: scale(1.2); }
+    }
+
+    .panel {
+      position: relative;
+      width: 420px;
+      padding: 30px;
+      border-radius: 25px;
+      background: rgba(15, 20, 35, 0.85);
+      border: 1px solid rgba(0,255,200,0.25);
+      box-shadow: 0 0 30px rgba(0,255,200,0.15);
+      backdrop-filter: blur(18px);
+      color: white;
+      z-index: 2;
+    }
+
+    .title {
+      text-align: center;
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: #00ffd0;
+      text-shadow: 0 0 15px #00ffd0;
+      margin-bottom: 25px;
+    }
+
+    .subtitle {
+      text-align: center;
+      font-size: 0.8rem;
+      color: #7dfde1;
+      margin-bottom: 30px;
+      opacity: 0.8;
+    }
+
+    .feature {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 18px 0;
+      padding: 14px 18px;
+      border-radius: 15px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.06);
+      transition: 0.3s;
+    }
+
+    .feature:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 15px rgba(0,255,200,0.15);
+    }
+
+    .feature span {
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .toggle {
+      width: 58px;
+      height: 30px;
+      background: #333;
+      border-radius: 30px;
+      position: relative;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .toggle.active {
+      background: #00ff66;
+      box-shadow: 0 0 12px #00ff66;
+    }
+
+    .toggle::before {
+      content: "";
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      background: white;
+      border-radius: 50%;
+      top: 3px;
+      left: 4px;
+      transition: 0.3s;
+    }
+
+    .toggle.active::before {
+      left: 30px;
+    }
+
+    .slider-box {
+      margin-top: 28px;
+      padding: 18px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.04);
+    }
+
+    .slider-box label {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      color: #00ffd0;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: #00ffd0;
+      cursor: pointer;
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 25px;
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.45);
+    }
+
+    .corner {
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      border: 2px solid #00ffd0;
+    }
+
+    .top-left {
+      top: 12px;
+      left: 12px;
+      border-right: none;
+      border-bottom: none;
+    }
+
+    .top-right {
+      top: 12px;
+      right: 12px;
+      border-left: none;
+      border-bottom: none;
+    }
+
+    .bottom-left {
+      bottom: 12px;
+      left: 12px;
+      border-right: none;
+      border-top: none;
+    }
+
+    .bottom-right {
+      bottom: 12px;
+      right: 12px;
+      border-left: none;
+      border-top: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="background-glow"></div>
+
+  <div class="panel">
+    <div class="corner top-left"></div>
+    <div class="corner top-right"></div>
+    <div class="corner bottom-left"></div>
+    <div class="corner bottom-right"></div>
+
+    <div class="title">EDU XITER</div>
+    <div class="subtitle">FUTURISTIC VISUAL PANEL</div>
+
+    <div class="feature">
+      <span>Aimbot</span>
+      <div class="toggle" onclick="toggleSwitch(this)"></div>
+    </div>
+
+    <div class="feature">
+      <span>ESP</span>
+      <div class="toggle" onclick="toggleSwitch(this)"></div>
+    </div>
+
+    <div class="feature">
+      <span>No Recoil</span>
+      <div class="toggle" onclick="toggleSwitch(this)"></div>
+    </div>
+
+    <div class="slider-box">
+      <label>
+        <span>Aimbot FOV</span>
+        <span id="fovValue">50</span>
+      </label>
+      <input type="range" min="1" max="180" value="50" id="fovSlider">
+    </div>
+
+    <div class="footer">
+      VISUAL UI CONCEPT • MODERN EDITION
+    </div>
+  </div>
+
+  <script>
+    function toggleSwitch(element) {
+      element.classList.toggle("active");
+    }
+
+    const slider = document.getElementById("fovSlider");
+    const fovValue = document.getElementById("fovValue");
+
+    slider.addEventListener("input", function() {
+      fovValue.textContent = this.value;
+    });
+  </script>
+
+</body>
+</html>
